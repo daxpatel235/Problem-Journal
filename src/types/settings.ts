@@ -9,6 +9,7 @@ export const SETTINGS_KEYS = {
   BACKUP_RETENTION: "backup_retention",
   AUTOSAVE_ENABLED: "autosave_enabled",
   THEME: "theme",
+  EDITOR_HIDDEN_FIELDS: "editor_hidden_fields",
 } as const;
 
 export const ZOOM_LEVELS = [75, 80, 90, 100, 110, 125, 150, 175, 200] as const;

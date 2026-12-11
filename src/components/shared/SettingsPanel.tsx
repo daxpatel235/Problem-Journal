@@ -13,6 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
+import { LayoutChecklist } from "@/components/editor/LayoutMenu";
 import { cn } from "@/lib/utils";
 import { api } from "@/lib/tauri";
 import { openTextFromFile, saveTextToFile } from "@/lib/exportFile";
@@ -103,10 +104,10 @@ export function SettingsPanel() {
 
   return (
     <Dialog open={settingsOpen} onOpenChange={(open: boolean) => !open && closeSettings()}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-md">
         <DialogHeader>
           <DialogTitle>Settings</DialogTitle>
-          <DialogDescription>Zoom, backups, and export options.</DialogDescription>
+          <DialogDescription>Theme, layout, zoom, backups, and export options.</DialogDescription>
         </DialogHeader>
 
         <div className="flex flex-col gap-4 text-sm">
@@ -129,6 +130,18 @@ export function SettingsPanel() {
                 </button>
               ))}
             </div>
+          </section>
+
+          <Separator />
+
+          <section className="flex flex-col gap-2">
+            <Label className="text-xs text-muted-foreground">Layout</Label>
+            <p className="text-xs leading-relaxed text-muted-foreground">
+              Untick anything you don&apos;t use and press Save. It disappears from every problem,
+              including new ones, until you tick it again. Also available from the Layout button
+              above the editor.
+            </p>
+            <LayoutChecklist />
           </section>
 
           <Separator />
@@ -166,11 +179,10 @@ export function SettingsPanel() {
               />
             </div>
             <p className="text-xs leading-relaxed text-muted-foreground">
-              Saves your work automatically a couple of seconds after you stop
-              typing — like the auto-save in VS Code / Code Runner. You never have
-              to think about saving: switching problems and closing the app both
-              flush any remaining changes first, so nothing is ever lost and the
-              app reopens exactly where you left off.
+              Saves your work automatically a couple of seconds after you stop typing — like the
+              auto-save in VS Code / Code Runner. You never have to think about saving: switching
+              problems and closing the app both flush any remaining changes first, so nothing is
+              ever lost and the app reopens exactly where you left off.
             </p>
             <p className="text-xs leading-relaxed text-muted-foreground">
               {autosaveEnabled
@@ -263,9 +275,8 @@ export function SettingsPanel() {
               </Button>
             </div>
             <p className="text-xs leading-relaxed text-muted-foreground">
-              Import adds problems from an exported JSON file as new entries — it
-              never overwrites what you already have. To fully restore a previous
-              state instead, use a backup above.
+              Import adds problems from an exported JSON file as new entries — it never overwrites
+              what you already have. To fully restore a previous state instead, use a backup above.
             </p>
           </section>
 

@@ -25,6 +25,8 @@ import { DynamicList } from "@/components/editor/DynamicList";
 import { ComplexityFields } from "@/components/editor/ComplexityFields";
 import { CodeEditor } from "@/components/editor/CodeEditor";
 import { TagInput } from "@/components/editor/TagInput";
+import { LayoutMenu } from "@/components/editor/LayoutMenu";
+import { useFieldVisibility } from "@/hooks/useFieldVisibility";
 import { COMPANY_PRESETS } from "@/lib/presets";
 import { api } from "@/lib/tauri";
 import { saveTextToFile } from "@/lib/exportFile";
@@ -52,6 +54,7 @@ export function EditorPanel() {
   const openExport = useExportStore((s) => s.openExport);
   const requestConfirm = useUiStore((s) => s.requestConfirm);
   const deleteProblem = useProblemStore((s) => s.deleteProblem);
+  const show = useFieldVisibility();
 
   if (!problem) {
     return (
@@ -62,8 +65,7 @@ export function EditorPanel() {
         <div className="space-y-1">
           <p className="text-sm font-medium text-foreground">No problem open</p>
           <p className="max-w-xs text-sm text-muted-foreground">
-            Pick a problem from the timeline, or start a fresh entry to log what you
-            just solved.
+            Pick a problem from the timeline, or start a fresh entry to log what you just solved.
           </p>
         </div>
         <Button type="button" size="sm" onClick={() => void newProblem()} className="gap-1">
@@ -147,14 +149,17 @@ export function EditorPanel() {
         </span>
 
         <div className="ml-auto flex min-w-0 items-center gap-1 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <TagInput
-            tags={problem.tags}
-            onChange={(tags) => updateDraft({ tags })}
-            presets={COMPANY_PRESETS}
-          />
+          {show("tags") && (
+            <TagInput
+              tags={problem.tags}
+              onChange={(tags) => updateDraft({ tags })}
+              presets={COMPANY_PRESETS}
+            />
+          )}
         </div>
 
         <div className="flex shrink-0 items-center gap-1">
+          <LayoutMenu />
           <Button
             type="button"
             variant="ghost"
@@ -224,29 +229,39 @@ export function EditorPanel() {
 
       <div className="flex flex-1 flex-col overflow-y-auto">
         <ProblemInfo />
-        <ProblemStatement
-          statement={problem.problemStatement}
-          onChange={(statement) => updateDraft({ problemStatement: statement })}
-        />
-        <ExamplesList
-          items={problem.examples}
-          onChange={(items) => updateDraft({ examples: items })}
-        />
-        <DynamicList
-          title="Brute Force"
-          items={problem.bruteForce}
-          onChange={(items) => updateDraft({ bruteForce: items })}
-        />
-        <DynamicList
-          title="Pattern"
-          items={problem.pattern}
-          onChange={(items) => updateDraft({ pattern: items })}
-        />
-        <DynamicList
-          title="Thinking"
-          items={problem.thinking}
-          onChange={(items) => updateDraft({ thinking: items })}
-        />
+        {show("problemStatement") && (
+          <ProblemStatement
+            statement={problem.problemStatement}
+            onChange={(statement) => updateDraft({ problemStatement: statement })}
+          />
+        )}
+        {show("examples") && (
+          <ExamplesList
+            items={problem.examples}
+            onChange={(items) => updateDraft({ examples: items })}
+          />
+        )}
+        {show("bruteForce") && (
+          <DynamicList
+            title="Brute Force"
+            items={problem.bruteForce}
+            onChange={(items) => updateDraft({ bruteForce: items })}
+          />
+        )}
+        {show("pattern") && (
+          <DynamicList
+            title="Pattern"
+            items={problem.pattern}
+            onChange={(items) => updateDraft({ pattern: items })}
+          />
+        )}
+        {show("thinking") && (
+          <DynamicList
+            title="Thinking"
+            items={problem.thinking}
+            onChange={(items) => updateDraft({ thinking: items })}
+          />
+        )}
         <ComplexityFields
           bruteForceTimeComplexity={problem.bruteForceTimeComplexity}
           bruteForceSpaceComplexity={problem.bruteForceSpaceComplexity}
@@ -254,17 +269,21 @@ export function EditorPanel() {
           spaceComplexity={problem.spaceComplexity}
           onChange={(patch) => updateDraft(patch)}
         />
-        <DynamicList
-          title="Mistakes"
-          items={problem.mistakes}
-          onChange={(items) => updateDraft({ mistakes: items })}
-        />
-        <DynamicList
-          title="Takeaways"
-          items={problem.takeaways}
-          onChange={(items) => updateDraft({ takeaways: items })}
-        />
-        <CodeEditor />
+        {show("mistakes") && (
+          <DynamicList
+            title="Mistakes"
+            items={problem.mistakes}
+            onChange={(items) => updateDraft({ mistakes: items })}
+          />
+        )}
+        {show("takeaways") && (
+          <DynamicList
+            title="Takeaways"
+            items={problem.takeaways}
+            onChange={(items) => updateDraft({ takeaways: items })}
+          />
+        )}
+        {show("code") && <CodeEditor />}
       </div>
     </div>
   );

@@ -10,8 +10,14 @@ import {
 } from "@/components/ui/select";
 import { ComboField } from "@/components/editor/ComboField";
 import { ProblemFolders } from "@/components/editor/ProblemFolders";
+import { useFieldVisibility } from "@/hooks/useFieldVisibility";
 import { useProblemStore } from "@/stores/problemStore";
-import { DIFFICULTY_PRESETS, PATTERN_CATEGORY_PRESETS, PLATFORM_PRESETS, TOPIC_PRESETS } from "@/lib/presets";
+import {
+  DIFFICULTY_PRESETS,
+  PATTERN_CATEGORY_PRESETS,
+  PLATFORM_PRESETS,
+  TOPIC_PRESETS,
+} from "@/lib/presets";
 
 function formatTimestamp(iso: string): string {
   if (!iso) return "Not yet saved";
@@ -24,8 +30,16 @@ function formatTimestamp(iso: string): string {
 export function ProblemInfo() {
   const problem = useProblemStore((s) => s.selectedProblem);
   const updateDraft = useProblemStore((s) => s.updateDraft);
+  const show = useFieldVisibility();
 
   if (!problem) return null;
+
+  const showGrid =
+    show("difficulty") ||
+    show("topic") ||
+    show("platform") ||
+    show("patternCategory") ||
+    show("url");
 
   return (
     <div className="flex flex-col gap-3 border-b border-border p-4">
@@ -51,67 +65,81 @@ export function ProblemInfo() {
         </button>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        <div className="flex flex-col gap-1">
-          <Label className="text-xs text-muted-foreground">Difficulty</Label>
-          <Select
-            value={problem.difficulty}
-            onValueChange={(value) => updateDraft({ difficulty: value as string })}
-          >
-            <SelectTrigger className="h-8 w-full bg-input/30">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {DIFFICULTY_PRESETS.map((d) => (
-                <SelectItem key={d} value={d}>
-                  {d}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+      {showGrid && (
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {show("difficulty") && (
+            <div className="flex flex-col gap-1">
+              <Label className="text-xs text-muted-foreground">Difficulty</Label>
+              <Select
+                value={problem.difficulty}
+                onValueChange={(value) => updateDraft({ difficulty: value as string })}
+              >
+                <SelectTrigger className="h-8 w-full bg-input/30">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {DIFFICULTY_PRESETS.map((d) => (
+                    <SelectItem key={d} value={d}>
+                      {d}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          )}
+
+          {show("topic") && (
+            <ComboField
+              label="Topic"
+              value={problem.topic}
+              onChange={(value) => updateDraft({ topic: value })}
+              presets={TOPIC_PRESETS}
+              placeholder="e.g. Arrays"
+            />
+          )}
+
+          {show("platform") && (
+            <ComboField
+              label="Platform"
+              value={problem.platform}
+              onChange={(value) => updateDraft({ platform: value })}
+              presets={PLATFORM_PRESETS}
+              placeholder="e.g. LeetCode"
+            />
+          )}
+
+          {show("patternCategory") && (
+            <ComboField
+              label="Pattern Category"
+              value={problem.patternCategory}
+              onChange={(value) => updateDraft({ patternCategory: value })}
+              presets={PATTERN_CATEGORY_PRESETS}
+              placeholder="e.g. Two Pointer"
+            />
+          )}
+
+          {show("url") && (
+            <div className="flex flex-col gap-1 sm:col-span-2">
+              <Label className="text-xs text-muted-foreground">URL</Label>
+              <Input
+                value={problem.url}
+                onChange={(e) => updateDraft({ url: e.target.value })}
+                placeholder="https://..."
+                className="h-8 bg-input/30"
+              />
+            </div>
+          )}
         </div>
+      )}
 
-        <ComboField
-          label="Topic"
-          value={problem.topic}
-          onChange={(value) => updateDraft({ topic: value })}
-          presets={TOPIC_PRESETS}
-          placeholder="e.g. Arrays"
-        />
+      {show("folders") && <ProblemFolders />}
 
-        <ComboField
-          label="Platform"
-          value={problem.platform}
-          onChange={(value) => updateDraft({ platform: value })}
-          presets={PLATFORM_PRESETS}
-          placeholder="e.g. LeetCode"
-        />
-
-        <ComboField
-          label="Pattern Category"
-          value={problem.patternCategory}
-          onChange={(value) => updateDraft({ patternCategory: value })}
-          presets={PATTERN_CATEGORY_PRESETS}
-          placeholder="e.g. Two Pointer"
-        />
-
-        <div className="flex flex-col gap-1 sm:col-span-2">
-          <Label className="text-xs text-muted-foreground">URL</Label>
-          <Input
-            value={problem.url}
-            onChange={(e) => updateDraft({ url: e.target.value })}
-            placeholder="https://..."
-            className="h-8 bg-input/30"
-          />
+      {show("timestamps") && (
+        <div className="flex flex-wrap justify-end gap-x-4 gap-y-0.5 text-[11px] text-muted-foreground/70">
+          <span>Created {formatTimestamp(problem.createdAt)}</span>
+          <span>Updated {formatTimestamp(problem.updatedAt)}</span>
         </div>
-      </div>
-
-      <ProblemFolders />
-
-      <div className="flex flex-wrap justify-end gap-x-4 gap-y-0.5 text-[11px] text-muted-foreground/70">
-        <span>Created {formatTimestamp(problem.createdAt)}</span>
-        <span>Updated {formatTimestamp(problem.updatedAt)}</span>
-      </div>
+      )}
     </div>
   );
 }

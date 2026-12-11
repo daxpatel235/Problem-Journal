@@ -36,8 +36,8 @@ Apple Silicon; "Processor: Intel…" means Intel.
 
 **Windows (SmartScreen):**
 
-1. Double-click `Problem.Journal_0.4.1_x64-setup.exe` (or the `.msi` installer; on an ARM
-   PC use `Problem.Journal_0.4.1_arm64-setup.exe`).
+1. Double-click `Problem.Journal_0.5.1_x64-setup.exe` (or the `.msi` installer; on an ARM
+   PC use `Problem.Journal_0.5.1_arm64-setup.exe`).
 2. On the blue "Windows protected your PC" dialog, click **More info**.
 3. Click the **Run anyway** button that appears, then continue the installer.
 
@@ -58,12 +58,12 @@ xattr -dr com.apple.quarantine "/Applications/Problem Journal.app"
 
 **Linux:**
 
-- **`.deb`** (Debian / Ubuntu) — install with `sudo apt install ./Problem.Journal_0.4.1_amd64.deb` (no warning).
-- **`.rpm`** (Fedora / RHEL / openSUSE) — install with `sudo dnf install ./Problem.Journal-0.4.1-1.x86_64.rpm`.
+- **`.deb`** (Debian / Ubuntu) — install with `sudo apt install ./Problem.Journal_0.5.1_amd64.deb` (no warning).
+- **`.rpm`** (Fedora / RHEL / openSUSE) — install with `sudo dnf install ./Problem.Journal-0.5.1-1.x86_64.rpm`.
 - **`.AppImage`** — mark it executable first, then run it:
   ```bash
-  chmod +x Problem.Journal_0.4.1_amd64.AppImage
-  ./Problem.Journal_0.4.1_amd64.AppImage
+  chmod +x Problem.Journal_0.5.1_amd64.AppImage
+  ./Problem.Journal_0.5.1_amd64.AppImage
   ```
 - On an ARM64 machine, use the files marked `arm64` / `aarch64` instead.
 
@@ -81,8 +81,18 @@ it is **not** a detection that the app is harmful.
 
 ## Screenshots
 
-> _Screenshots coming soon._ Add images under [`docs/`](./docs) and reference them here,
-> e.g. `![Main window](docs/screenshot-main.png)`.
+![Main window: timeline on the left, the problem editor on the right](docs/screenshot-main.png)
+
+**Choose which fields you see.** Untick what you don't use in **Layout** and press
+**Save**; every problem, including new ones, follows it.
+
+| Layout menu | A trimmed-down layout |
+| --- | --- |
+| ![Layout menu with tick boxes for every field, and Reset and Save buttons](docs/screenshot-layout.png) | ![The editor with only the chosen fields and the code editor](docs/screenshot-minimal.png) |
+
+| Statistics | Light theme |
+| --- | --- |
+| ![Statistics: totals, streak, and problems by difficulty, topic and tag](docs/screenshot-stats.png) | ![The main window in the light theme](docs/screenshot-light.png) |
 
 ## Why
 
@@ -92,7 +102,8 @@ Most people solve hundreds of DSA problems while prepping for interviews and rem
 
 - **Timeline** — every problem you've logged, grouped by Today / Yesterday / This Week / This Month / older, with quick filters (favorites, difficulty, date range) and instant search.
 - **Folders** — a file-explorer view to organize problems into folders you name yourself (e.g. Arrays › Sliding Window). Nest folders, rename/move/delete them, add existing problems in bulk (a problem can be in several folders), and open any problem full screen with a back arrow to return.
-- **Structured editor** — problem name, difficulty, topic, platform, URL, pattern category, and four dynamic, reorderable lists: Pattern, Thinking, Mistakes, Takeaways.
+- **Structured editor** — problem name, difficulty, topic, platform, URL, pattern category, problem statement, examples, brute force, brute-force and optimal time/space complexity, and dynamic, reorderable lists for Pattern, Thinking, Mistakes and Takeaways.
+- **Layout** — show only the fields you use. Click **Layout** in the editor's top bar (or open **Settings → Layout**), untick anything you don't need, such as the complexity boxes, and press **Save**. Every problem, including new ones, follows your layout until you change it. Hidden fields keep their notes, and **Reset** brings everything back.
 - **Code editor** — full Monaco editor (VS Code's own editor) with a language picker, syntax highlighting, and a dark theme that matches the rest of the app. A full-screen button next to the language picker gives you the whole window for long solutions; **← Back to problem** or `Esc` returns.
 - **Autosave** — every edit is saved automatically ~2.5s after you stop typing, with a live "Saving… / Saved" indicator. `Ctrl+S` saves immediately.
 - **Full-text search** — SQLite FTS5-backed search across problem name, topic, pattern category, and every entry you've written.
@@ -162,8 +173,8 @@ To publish a release:
 2. Add `release-notes/vX.Y.Z.md` (used as the release description) and a CHANGELOG entry.
 3. Commit, then tag and push:
    ```bash
-   git tag v0.4.1
-   git push origin main v0.4.1
+   git tag v0.5.1
+   git push origin main v0.5.1
    ```
 
 The workflow refuses to build if the tag and the version numbers disagree, builds all

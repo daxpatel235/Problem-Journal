@@ -8,6 +8,28 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 _Nothing yet._
 
+## [0.5.1] — 2026-12-11
+
+### Added
+
+- **Layout: choose which fields you see.** A new **Layout** button sits in the
+  editor's top bar, and the same list is in **Settings → Layout**. Untick anything
+  you don't use (for example the four complexity boxes, Examples, Platform, Tags or
+  the Created/Updated dates) and press **Save**, next to **Reset**. It disappears
+  from every problem, including new ones, until you tick it again. Your layout is
+  saved and stays after restarting the app. Closing the list without pressing
+  Save leaves the layout as it was.
+  - Each group (Details, Notes, Complexity) has **Hide all / Show all**, and
+    **Reset** ticks everything again (press Save to keep it).
+  - If every complexity box is unticked, the whole Complexity section goes away.
+  - Hiding a field never deletes anything: notes already in it are kept and come
+    back when you tick it again. The problem name always stays visible.
+
+### Changed
+
+- The **Settings** window now scrolls when it is taller than the app window.
+- The README has screenshots of the app and up-to-date install commands.
+
 ## [0.5.0] — 2026-11-16
 
 ### Added
@@ -187,7 +209,8 @@ All four are full-text searchable and included in Markdown/PDF/JSON export.
 - Initial version: timeline, structured editor, Monaco code editor, full-text search,
   favorites/trash/duplication, export (Markdown/JSON/PDF), and backups.
 
-[Unreleased]: https://github.com/daxpatel235/Problem-Journal/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/daxpatel235/Problem-Journal/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/daxpatel235/Problem-Journal/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/daxpatel235/Problem-Journal/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/daxpatel235/Problem-Journal/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/daxpatel235/Problem-Journal/compare/v0.3.0...v0.4.0

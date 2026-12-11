@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { api } from "@/lib/tauri";
+import { parseHiddenFields, type LayoutFieldId } from "@/lib/layout";
 import {
   SETTINGS_KEYS,
   type ResolvedTheme,
@@ -18,6 +19,8 @@ interface SettingsState {
   backupDir: string;
   backupRetention: number;
   autosaveEnabled: boolean;
+  /** Editor fields the user has unticked in Layout. Everything else is shown. */
+  hiddenFields: LayoutFieldId[];
 
   loadSettings: () => Promise<void>;
   setTheme: (theme: ThemeMode) => void;
@@ -29,6 +32,7 @@ interface SettingsState {
   setBackupDir: (dir: string) => void;
   setBackupRetention: (retention: number) => void;
   setAutosaveEnabled: (enabled: boolean) => void;
+  setHiddenFields: (ids: LayoutFieldId[]) => void;
 }
 
 function persist(key: string, value: string) {
@@ -46,6 +50,7 @@ export const useSettingsStore = create<SettingsState>((set) => ({
   backupDir: "",
   backupRetention: 10,
   autosaveEnabled: true,
+  hiddenFields: [],
 
   loadSettings: async () => {
     const all = await api.settings.getAll();
@@ -64,6 +69,7 @@ export const useSettingsStore = create<SettingsState>((set) => ({
       backupRetention: Number(all[SETTINGS_KEYS.BACKUP_RETENTION]) || 10,
       // Autosave defaults ON; only an explicit "false" disables it.
       autosaveEnabled: all[SETTINGS_KEYS.AUTOSAVE_ENABLED] !== "false",
+      hiddenFields: parseHiddenFields(all[SETTINGS_KEYS.EDITOR_HIDDEN_FIELDS]),
     });
   },
 
@@ -109,5 +115,10 @@ export const useSettingsStore = create<SettingsState>((set) => ({
   setAutosaveEnabled: (enabled) => {
     set({ autosaveEnabled: enabled });
     persist(SETTINGS_KEYS.AUTOSAVE_ENABLED, String(enabled));
+  },
+
+  setHiddenFields: (ids) => {
+    set({ hiddenFields: ids });
+    persist(SETTINGS_KEYS.EDITOR_HIDDEN_FIELDS, JSON.stringify(ids));
   },
 }));
